@@ -93,13 +93,13 @@
       cd ~/whl-install
 
       # 下载NumPy 2.4.3优化包及校验文件
-      curl -fLO "https://gitcode.com/boostkit/numpy/releases/download/v2.4.3.0-rc2/numpy-2.4.3-cp314-cp314-manylinux_2_34_aarch64.whl"
-      curl -fLO "https://gitcode.com/boostkit/numpy/releases/download/v2.4.3.0-rc2/numpy-2.4.3-cp314-cp314-manylinux_2_34_aarch64.whl.sha256"
+      curl --proto '=https' --proto-redir '=https' -fLO "https://gitcode.com/boostkit/numpy/releases/download/v2.4.3.0-rc2/numpy-2.4.3-cp314-cp314-manylinux_2_34_aarch64.whl"
+      curl --proto '=https' --proto-redir '=https' -fLO "https://gitcode.com/boostkit/numpy/releases/download/v2.4.3.0-rc2/numpy-2.4.3-cp314-cp314-manylinux_2_34_aarch64.whl.sha256"
 
       # 下载pandas 3.0.1优化包及校验文件
-      curl -fL -o "pandas-3.0.1 270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl" \
+      curl --proto '=https' --proto-redir '=https' -fL -o "pandas-3.0.1 270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl" \
         "https://gitcode.com/boostkit/pandas/releases/download/v3.0.1-poc/pandas-3.0.1%20270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl"
-      curl -fL -o "pandas-3.0.1 270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl.sha256" \
+      curl --proto '=https' --proto-redir '=https' -fL -o "pandas-3.0.1 270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl.sha256" \
         "https://gitcode.com/boostkit/pandas/releases/download/v3.0.1-poc/pandas-3.0.1%20270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl.sha256"
 
       # 将pandas文件名中的空格改为加号
@@ -111,6 +111,8 @@
       sha256sum -c pandas-3.0.1+270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl.sha256
     )
     ```
+
+    SHA256 校验用于确认下载的 wheel 与发布的校验值一致。两者来自同一发布渠道，因此这项校验不能独立证明制品来源，也不能检测 wheel 和对应校验文件同时被替换的情况。
     
     预期输出：
 
