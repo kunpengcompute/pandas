@@ -80,39 +80,31 @@
     python3.14 -m pip uninstall -y pandas numpy
     ```
 
-2. 创建离线工作目录，下载NumPy与pandas的加速包及官方SHA256校验文件，并验证安装包完整性。
-
-    请完整运行以下代码块。下载、重命名或校验任一步骤失败，命令块都会停止；请排查原因并重新运行，不要跳过校验或继续安装。
+2. 创建离线工作目录，将NumPy与pandas的加速包及官方SHA256校验文件下载至本地。
 
     ```bash
-    (
-      set -e
+    # 创建并进入统一的工作目录
+    mkdir -p ~/whl-install && cd ~/whl-install
 
-      # 创建并进入统一的工作目录
-      mkdir -p ~/whl-install
-      cd ~/whl-install
+    # 一键下载NumPy 2.4.3优化包及校验文件
+    curl -fLO "https://gitcode.com/boostkit/numpy/releases/download/v2.4.3.0-rc2/numpy-2.4.3-cp314-cp314-manylinux_2_34_aarch64.whl"
+    curl -fLO "https://gitcode.com/boostkit/numpy/releases/download/v2.4.3.0-rc2/numpy-2.4.3-cp314-cp314-manylinux_2_34_aarch64.whl.sha256"
 
-      # 下载NumPy 2.4.3优化包及校验文件
-      curl --proto '=https' --proto-redir '=https' -fLO "https://gitcode.com/boostkit/numpy/releases/download/v2.4.3.0-rc2/numpy-2.4.3-cp314-cp314-manylinux_2_34_aarch64.whl"
-      curl --proto '=https' --proto-redir '=https' -fLO "https://gitcode.com/boostkit/numpy/releases/download/v2.4.3.0-rc2/numpy-2.4.3-cp314-cp314-manylinux_2_34_aarch64.whl.sha256"
-
-      # 下载pandas 3.0.1优化包及校验文件
-      curl --proto '=https' --proto-redir '=https' -fL -o "pandas-3.0.1 270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl" \
-        "https://gitcode.com/boostkit/pandas/releases/download/v3.0.1-poc/pandas-3.0.1%20270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl"
-      curl --proto '=https' --proto-redir '=https' -fL -o "pandas-3.0.1 270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl.sha256" \
-        "https://gitcode.com/boostkit/pandas/releases/download/v3.0.1-poc/pandas-3.0.1%20270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl.sha256"
-
-      # 将pandas文件名中的空格改为加号
+    #  一键下载pandas 3.0.1优化包及校验文件
+    curl -fL -o "pandas-3.0.1 270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl" \
+      "https://gitcode.com/boostkit/pandas/releases/download/v3.0.1-poc/pandas-3.0.1%20270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl"
+    curl -fL -o "pandas-3.0.1 270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl.sha256" \
+      "https://gitcode.com/boostkit/pandas/releases/download/v3.0.1-poc/pandas-3.0.1%20270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl.sha256"
       mv "pandas-3.0.1 270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl" pandas-3.0.1+270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl
       mv "pandas-3.0.1 270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl.sha256" pandas-3.0.1+270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl.sha256
-
-      # 验证安装包完整性
-      sha256sum -c numpy-2.4.3-cp314-cp314-manylinux_2_34_aarch64.whl.sha256
-      sha256sum -c pandas-3.0.1+270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl.sha256
-    )
     ```
 
-    SHA256 校验用于确认下载的 wheel 与发布的校验值一致。两者来自同一发布渠道，因此这项校验不能独立证明制品来源，也不能检测 wheel 和对应校验文件同时被替换的情况。
+3. 验证安装包完整性。
+
+    ```bash
+    sha256sum -c numpy-2.4.3-cp314-cp314-manylinux_2_34_aarch64.whl.sha256
+    sha256sum -c pandas-3.0.1+270.g5a98f9ba40-cp314-cp314-manylinux_2_34_aarch64.whl.sha256
+    ```
     
     预期输出：
 
@@ -133,8 +125,6 @@
     - 适用场景：单元测试（UT）、开发验证、K8s集群部署。
 
 ### 本地化部署<a id="本地化部署"></a>
-
-只有[获取软件包](#获取软件包)的命令块成功完成且两个校验结果均为`OK`，才可执行以下安装命令。
 
 请务必先安装优化版NumPy，再安装pandas。如果颠倒顺序，pip会自动从公网PyPI仓库拉取未优化的上游原生NumPy，导致整个鲲鹏加速链路失效。以下操作示例使用conda虚拟环境。
 
